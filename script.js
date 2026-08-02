@@ -1,6 +1,7 @@
 //Elements
 const calcButtons = document.querySelectorAll(".calcButton")
 const screenCurrent = document.querySelector(".screenCurrent")
+const screenNext = document.querySelector(".screenNext")
 
 //Variables
 let num1 = "";
@@ -8,7 +9,42 @@ let num2 = "";
 let operator = "";
 let result = "";
 
+function add(num1, num2) {
+    return Number(num1) + Number(num2);
+}
 
+function subtract(num1, num2) {
+    return Number(num1) - Number(num2);
+}
+
+function multiply(num1, num2) {
+    return Number(num1) * Number(num2);
+}
+
+function divide(num1, num2) {
+    return Number(num1) / Number(num2);
+}
+
+function calculate() {
+
+        switch (operator) {
+            case "+":
+                return add(num1, num2)
+
+            case "−":
+                
+                return subtract(num1, num2)
+
+            case "×":
+                
+                return multiply(num1, num2)
+
+            case "÷":
+                
+                return divide(num1, num2)
+                
+        }
+}
 //Checks each button
 calcButtons.forEach(button => {
     button.addEventListener("click", () => {
@@ -21,7 +57,9 @@ calcButtons.forEach(button => {
         
         }else{
         num2 += value;
-        }
+        
+        screenNext.textContent = calculate()
+    }
     }
 
     else if (["+", "−", "×", "÷"].includes(value)) { //Checks if the value is an operator
@@ -30,27 +68,12 @@ calcButtons.forEach(button => {
 
     else if (value === "=") {
 
-        switch (operator) {
+        screenNext.textContent = calculate();
+        num1 = "";
+        num2 = "";
+        operator = ""
+        screenNext.textContent = "";
 
-            case "+":
-                add(num1, num2)
-                break;
-
-            case "−":
-                
-                subtract(num1, num2)
-                break;
-
-            case "×":
-                
-                multiply(num1, num2)
-                break;
-
-            case "÷":
-                
-                divide(num1, num2)
-                break;
-        }
     }
 
         console.log(num1, operator, num2)
