@@ -1,36 +1,15 @@
-let screenCurrent = document.querySelector(".screenCurrent")
-let screenNext = document.querySelector(".screenNext")
-const historyButton = document.querySelector(".historyButton")
-const deleteButton = document.querySelector(".deleteButton")
-const calcButtons = Array.from(document.querySelectorAll(".calcButton"))
+//Elements
+const calcButtons = document.querySelectorAll(".calcButton")
+const screenCurrent = document.querySelector(".screenCurrent")
 
-//Gets clicked button
-calcButtons.forEach((arr) => {
-    arr.addEventListener("click", () => {
-        console.log(arr.textContent)
-    })
+//Checks each button
+calcButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        const value = button.textContent;
+        screenCurrent.textContent += value;
+    }) 
 })
 
-
-//Math Operations
-function add(num1, num2) {
-    return num1 + num2;
-}
-
-function subtract(num1, num2) {
-    return num1 - num2;
-}
-
-function multiply(num1, num2) {
-    return num1 * num2;
-}
-
-function divide(num1, num2) {
-    return num1 / num2;
-}
-
-//Initial Variables
-
-let num1;
-let num2;
-let operator;
+let num1 = "";
+let num2 = "";
+let operator = "";
