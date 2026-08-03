@@ -9,6 +9,7 @@ let num2 = "";
 let operator = "";
 let result = "";
 
+//Operations
 function add(num1, num2) {
     return Number(num1) + Number(num2);
 }
@@ -45,9 +46,11 @@ function calculate() {
                 
         }
 }
-//Checks each button
+
+//Checks each button for input
 calcButtons.forEach(button => {
     button.addEventListener("click", () => {
+
         const value = button.textContent;
         screenCurrent.textContent += value;
 
@@ -63,20 +66,20 @@ calcButtons.forEach(button => {
     }
 
     else if (["+", "−", "×", "÷"].includes(value)) { //Checks if the value is an operator
-        operator = value
+        operator = value;
     }
 
     else if (value === "=") {
 
-        screenNext.textContent = calculate();
-        num1 = "";
-        num2 = "";
-        operator = ""
+        result = calculate();
+        screenCurrent.textContent = result;
         screenNext.textContent = "";
+        num1 = result;
+        num2 = "";
+        operator = "";
 
     }
-
-        console.log(num1, operator, num2)
+    console.log(num1, operator, num2)
     }) 
 })
 
