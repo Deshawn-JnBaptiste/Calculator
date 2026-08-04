@@ -23,6 +23,9 @@ function multiply(num1, num2) {
 }
 
 function divide(num1, num2) {
+    if (num2 == 0) {
+        return "Cannot divide by zero"
+    }
     return Number(num1) / Number(num2);
 }
 
@@ -47,26 +50,50 @@ function calculate() {
         }
 }
 
+function clearScreen () {
+    num1 = "";
+    num2 = "";
+    operator = "";
+    result = "";
+    screenCurrent.textContent = "";
+    screenNext.textContent = "";
+}
+
 //Checks each button for input
 calcButtons.forEach(button => {
     button.addEventListener("click", () => {
 
         const value = button.textContent;
-        screenCurrent.textContent += value;
 
     if (!isNaN(value)) { //Checks if the value is a number
         if (!operator) {
         num1 += value;
-        
+        screenCurrent.textContent += value;
+
         }else{
         num2 += value;
-        
+        screenCurrent.textContent += value;
+
         screenNext.textContent = calculate()
     }
     }
 
     else if (["+", "−", "×", "÷"].includes(value)) { //Checks if the value is an operator
-        operator = value;
+        
+        screenCurrent.textContent += value;
+        if (num1 && operator && num2) {
+            result = calculate();
+            screenCurrent.textContent = result;
+            screenCurrent.textContent += value;
+            screenNext.textContent = "";
+            num1 = result;
+            num2 = "";
+            operator = value;
+
+        } else {
+            operator = value;
+        }
+        
     }
 
     else if (value === "=") {
@@ -79,7 +106,16 @@ calcButtons.forEach(button => {
         operator = "";
 
     }
-    console.log(num1, operator, num2)
+
+    else if (value === "C") {
+        clearScreen();
+    }
+    console.table({
+    num1,
+    operator,
+    num2,
+    result
+});
     }) 
 })
 
