@@ -24,7 +24,7 @@ function multiply(num1, num2) {
 
 function divide(num1, num2) {
     if (num2 == 0) {
-        return "Cannot divide by zero"
+        return "Cannot divide by zero";
     }
     return Number(num1) / Number(num2);
 }
@@ -57,6 +57,58 @@ function clearScreen () {
     result = "";
     screenCurrent.textContent = "";
     screenNext.textContent = "";
+}
+
+function deleteButton() {
+
+    if (operator && num2) {
+        num2 =  num2.slice(0, -1);
+        screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
+        if (!num2) {
+            screenNext.textContent = "";
+        } else {    
+            screenNext.textContent = calculate();
+        }
+        
+
+        } else if (operator) {
+        operator = "";
+        screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
+       
+            
+        }else{
+        num1 = num1.slice(0, -1);
+        screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
+       
+
+
+    }
+}
+
+function plusMinus() {
+    if (!operator && num1) {
+
+        if (num1.includes("-")) {
+            num1 = num1.slice(1);
+            screenCurrent.textContent = num1;
+        } else {
+            num1 = "-" + num1;
+            screenCurrent.textContent = num1;
+        }
+       
+
+    }else if (num2){
+        if (num2.includes("-")) {
+            num2 = num2.slice(1);
+           
+        } else {
+            num2 = "-" + num2;
+            
+        }
+        screenCurrent.textContent = num1 + operator + num2;
+        screenNext.textContent = calculate()
+        
+        }
 }
 
 //Checks each button for input
@@ -101,20 +153,42 @@ calcButtons.forEach(button => {
         result = calculate();
         screenCurrent.textContent = result;
         screenNext.textContent = "";
-        num1 = result;
+        num1 = String(result);
         num2 = "";
         operator = "";
 
     }
 
-    else if (value === "C") {
+    else if (value === "CLEAR") {
         clearScreen();
     }
+
+    else if (value === ".") {
+        if (!operator && !num1.includes(".")) {
+        num1 += value;
+        screenCurrent.textContent += value;
+
+        }else if (!num2.includes(".")){
+        num2 += value;
+        screenCurrent.textContent += value;
+        }
+
+    
+    }
+    else if (value === "delete") {
+        deleteButton();
+    }
+
+    else if (value ==="+/−") {
+        plusMinus();
+    }
+    
     console.table({
     num1,
     operator,
     num2,
     result
+
 });
     }) 
 })
