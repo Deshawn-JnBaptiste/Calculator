@@ -4,10 +4,13 @@ const screenCurrent = document.querySelector(".screenCurrent")
 const screenNext = document.querySelector(".screenNext")
 
 //Variables
-let num1 = "";
-let num2 = "";
-let result = "";
-let operator = "";
+let calculator = {
+    num1: "",
+    num2: "",
+    operator: "",
+    result: ""
+};
+
 const operators = ["+", "−", "×", "÷"];
 
 //Operations
@@ -32,21 +35,21 @@ function divide(num1, num2) {
 
 function calculate() {
 
-        switch (operator) {
+        switch (calculator.operator) {
             case "+":
-                return add(num1, num2)
+                return add(calculator.num1, calculator.num2)
 
             case "−":
                 
-                return subtract(num1, num2)
+                return subtract(calculator.num1, calculator.num2)
 
             case "×":
                 
-                return multiply(num1, num2)
+                return multiply(calculator.num1, calculator.num2)
 
             case "÷":
                 
-                return divide(num1, num2)
+                return divide(calculator.num1, calculator.num2)
                 
         }
 }
@@ -56,55 +59,55 @@ function updateScreens(current, next) {
 }
 
 function clearScreen () {
-    num1 = "";
-    num2 = "";
-    operator = "";
-    result = "";
+    calculator.num1 = "";
+    calculator.num2 = "";
+    calculator.operator = "";
+    calculator.result = "";
     updateScreens("","")
 }
 
 function deleteButton() {
 
-    if (operator && num2) {
-        num2 =  num2.slice(0, -1);
+    if (calculator.operator && calculator.num2) {
+        calculator.num2 =  calculator.num2.slice(0, -1);
         screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
-        if (!num2) {
+        if (!calculator.num2) {
             screenNext.textContent = "";
         } else {    
             screenNext.textContent = calculate();
         }
 
-        } else if (operator) {
-        operator = "";
+        } else if (calculator.operator) {
+        calculator.operator = "";
         screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
             
         }else{
-        num1 = num1.slice(0, -1);
+        calculator.num1 = calculator.num1.slice(0, -1);
         screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
     }
 }
 
 function plusMinus() {
-    if (!operator && num1) {
+    if (!calculator.operator && calculator.num1) {
 
-        if (num1.includes("-")) {
-            num1 = num1.slice(1);
-            screenCurrent.textContent = num1;
+        if (calculator.num1.includes("-")) {
+            calculator.num1 = calculator.num1.slice(1);
+            screenCurrent.textContent = calculator.num1;
         } else {
-            num1 = "-" + num1;
-            screenCurrent.textContent = num1;
+            calculator.num1 = "-" + calculator.num1;
+            screenCurrent.textContent = calculator.num1;
         }
        
 
-    }else if (num2){
-        if (num2.includes("-")) {
-            num2 = num2.slice(1);
+    }else if (calculator.num2){
+        if (calculator.num2.includes("-")) {
+            calculator.num2 = calculator.num2.slice(1);
            
         } else {
-            num2 = "-" + num2;
+            calculator.num2 = "-" + calculator.num2;
             
         }
-        screenCurrent.textContent = num1 + operator + num2;
+        screenCurrent.textContent = calculator.num1 + calculator.operator + calculator.num2;
         screenNext.textContent = calculate()
         
         }
@@ -116,12 +119,12 @@ function handleInput(value) {
         if (screenCurrent.textContent === "Cannot divide by zero") {
             clearScreen();
         }
-        if (!operator) {
-        num1 += value;
+        if (!calculator.operator) {
+        calculator.num1 += value;
         screenCurrent.textContent += value;
 
         }else{
-        num2 += value;
+        calculator.num2 += value;
         screenCurrent.textContent += value;
 
         screenNext.textContent = calculate()
@@ -129,41 +132,41 @@ function handleInput(value) {
     }
 
     else if (operators.includes(value)) { //Checks if the value is an operator
-        if (num1 && operator && num2) {
-            result = calculate();
-            screenCurrent.textContent = result; 
+        if (calculator.num1 && calculator.operator && calculator.num2) {
+            calculator.result = calculate();
+            screenCurrent.textContent = calculator.result; 
             screenCurrent.textContent += value;
             screenNext.textContent = "";
-            num1 = String(result);
-            num2 = "";
-            operator = value;
+            calculator.num1 = String(calculator.result);
+            calculator.num2 = "";
+            calculator.operator = value;
 
-        } else if (num1 && operator) {
+        } else if (calculator.num1 && calculator.operator) {
             screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
             screenCurrent.textContent += value;
             operator = value;
 
-        } else if (num1) {
+        } else if (calculator.num1) {
 
-        operator = value;
+        calculator.operator = value;
         screenCurrent.textContent += value;
 }
         
     }
 
-    else if (value === "=" && num1 &&  operator && num2) {
+    else if (value === "=" && calculator.num1 &&  calculator.operator && calculator.num2) {
 
-        result = calculate();
-        if (result == null) {
+        calculator.result = calculate();
+        if (calculator.result == null) {
             updateScreens("Cannot divide by zero", "")
-            num1 = "";
-            num2 = "";
-            operator = "";
+            calculator.num1 = "";
+            calculator.num2 = "";
+            calculator.operator = "";
         } else {
-            updateScreens(result, "")
-            num1 = String(result);
-            num2 = "";
-            operator = "";
+            updateScreens(calculator.result, "")
+            calculator.num1 = String(calculator.result);
+            calculator.num2 = "";
+            calculator.operator = "";
         }
     }
 
@@ -172,12 +175,12 @@ function handleInput(value) {
     }
 
     else if (value === ".") {
-        if (!operator && !num1.includes(".")) {
-        num1 += value;
+        if (!calculator.operator && !calculator.num1.includes(".")) {
+        calculator.num1 += value;
         screenCurrent.textContent += value;
 
-        }else if (!num2.includes(".")){
-        num2 += value;
+        }else if (!calculator.num2.includes(".")){
+        calculator.num2 += value;
         screenCurrent.textContent += value;
         }
 
@@ -198,10 +201,7 @@ calcButtons.forEach(button => {
         handleInput(button.textContent);
 
         console.table({
-        num1,
-        operator,
-        num2,
-        result
+        calculator
         });
     }) 
 })
