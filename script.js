@@ -24,7 +24,7 @@ function multiply(num1, num2) {
 
 function divide(num1, num2) {
     if (num2 == 0) {
-        return "Cannot divide by zero";
+        return null;
     }
     return Number(num1) / Number(num2);
 }
@@ -118,6 +118,9 @@ calcButtons.forEach(button => {
         const value = button.textContent;
 
     if (!isNaN(value)) { //Checks if the value is a number
+        if (screenCurrent.textContent === "Cannot divide by zero") {
+            clearScreen();
+        }
         if (!operator) {
         num1 += value;
         screenCurrent.textContent += value;
@@ -131,31 +134,45 @@ calcButtons.forEach(button => {
     }
 
     else if (["+", "−", "×", "÷"].includes(value)) { //Checks if the value is an operator
-        
-        screenCurrent.textContent += value;
         if (num1 && operator && num2) {
             result = calculate();
-            screenCurrent.textContent = result;
+            screenCurrent.textContent = result; 
             screenCurrent.textContent += value;
             screenNext.textContent = "";
-            num1 = result;
+            num1 = String(result);
             num2 = "";
             operator = value;
 
-        } else {
+        } else if (num1 && operator) {
+            screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
+            screenCurrent.textContent += value;
             operator = value;
-        }
+
+        } else if (num1) {
+
+        operator = value;
+        screenCurrent.textContent += value;
+}
         
     }
 
-    else if (value === "=") {
+    else if (value === "=" && num1 &&  operator && num2) {
 
         result = calculate();
-        screenCurrent.textContent = result;
-        screenNext.textContent = "";
-        num1 = String(result);
-        num2 = "";
-        operator = "";
+        if (result == null) {
+            screenCurrent.textContent = "Cannot divide by zero";
+            screenNext.textContent = "";
+            num1 = "";
+            num2 = "";
+            operator = "";
+        } else {
+            screenCurrent.textContent = result;
+            screenNext.textContent = "";
+            num1 = String(result);
+            num2 = "";
+            operator = "";
+        }
+        
 
     }
 
