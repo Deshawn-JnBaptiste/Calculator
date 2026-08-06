@@ -6,8 +6,9 @@ const screenNext = document.querySelector(".screenNext")
 //Variables
 let num1 = "";
 let num2 = "";
-let operator = "";
 let result = "";
+let operator = "";
+const operators = ["+", "−", "×", "÷"];
 
 //Operations
 function add(num1, num2) {
@@ -129,7 +130,7 @@ function handleInput(value) {
     }
     }
 
-    else if (["+", "−", "×", "÷"].includes(value)) { //Checks if the value is an operator
+    else if (operators.includes(value)) { //Checks if the value is an operator
         if (num1 && operator && num2) {
             result = calculate();
             screenCurrent.textContent = result; 
