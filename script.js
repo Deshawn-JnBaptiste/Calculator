@@ -184,12 +184,23 @@ function handleEquals() {
 
 function handleDecimal(value) {
     if (!calculator.operator && !calculator.num1.includes(".")) {
+        if (!calculator.num1) {
+        calculator.num1 += "0" + value;
+        screenCurrent.textContent += "0" + value;
+        } else {
         calculator.num1 += value;
         screenCurrent.textContent += value;
+        }
+        
 
     }else if (calculator.operator && !calculator.num2.includes(".")){
+        if (!calculator.num2) {
+        calculator.num2 += "0" + value;
+        screenCurrent.textContent += "0" + value;
+        } else {
         calculator.num2 += value;
         screenCurrent.textContent += value;
+        }
     }
 }
 
