@@ -111,13 +111,9 @@ function plusMinus() {
         }
 }
 
-//Checks each button for input
-calcButtons.forEach(button => {
-    button.addEventListener("click", () => {
+function handleInput(value) {
 
-        const value = button.textContent;
-
-    if (!isNaN(value)) { //Checks if the value is a number
+     if (!isNaN(value)) { //Checks if the value is a number
         if (screenCurrent.textContent === "Cannot divide by zero") {
             clearScreen();
         }
@@ -199,14 +195,19 @@ calcButtons.forEach(button => {
     else if (value ==="+/−") {
         plusMinus();
     }
-    
-    console.table({
-    num1,
-    operator,
-    num2,
-    result
+}
 
-});
+//Checks each button for input
+calcButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        handleInput(button.textContent);
+
+        console.table({
+        num1,
+        operator,
+        num2,
+        result
+        });
     }) 
 })
 
