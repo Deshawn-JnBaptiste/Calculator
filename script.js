@@ -50,6 +50,9 @@ function calculate(num1, operator, num2) {
             case "÷":
                 
                 return divide(num1, num2)
+                
+            default:
+                return null;
         }
 }
 
@@ -58,7 +61,7 @@ function updateScreens(current, next) {
     screenNext.textContent = next;
 }
 
-function clearScreen () {
+function handleClear () {
     calculator.num1 = "";
     calculator.num2 = "";
     calculator.operator = "";
@@ -66,7 +69,7 @@ function clearScreen () {
     updateScreens("","")
 }
 
-function deleteButton() {
+function handleDelete() {
 
     if (calculator.operator && calculator.num2) {
         calculator.num2 =  calculator.num2.slice(0, -1);
@@ -92,7 +95,7 @@ function deleteButton() {
     }
 }
 
-function plusMinus() {
+function handlePlusMinus() {
     if (!calculator.operator && calculator.num1) {
 
         if (calculator.num1.includes("-")) {
@@ -113,26 +116,18 @@ function plusMinus() {
             calculator.num2 = "-" + calculator.num2;
             
         }
-        screenCurrent.textContent = calculator.num1 + calculator.operator + calculator.num2;
-        screenNext.textContent = calculate(
-            calculator.num1,
-            calculator.operator,
-            calculator.num2
+        updateScreens(calculator.num1 + calculator.operator + calculator.num2,
+            calculate(calculator.num1, calculator.operator, calculator.num2 )
         );
     }
 }
 
-function handleInput(value) {
-
-     if (!isNaN(value)) { //Checks if the value is a number
-        if (screenCurrent.textContent === "Cannot divide by zero") {
-            clearScreen();
-        }
-        if (!calculator.operator) {
+function handleNumber(value) {
+    if (!calculator.operator) {
         calculator.num1 += value;
         screenCurrent.textContent += value;
 
-        }else{
+    }else{
         calculator.num2 += value;
         screenCurrent.textContent += value;
 
@@ -142,16 +137,15 @@ function handleInput(value) {
             calculator.num2
         );
     }
-    }
+}
 
-    else if (operators.includes(value)) { //Checks if the value is an operator
-        if (calculator.num1 && calculator.operator && calculator.num2) {
+function handleOperator(value) {
+    if (calculator.num1 && calculator.operator && calculator.num2) {
             calculator.result = calculate(
             calculator.num1,
             calculator.operator,
-            calculator.num2
+            calculator.num2);
 
-            );
             screenCurrent.textContent = calculator.result; 
             screenCurrent.textContent += value;
             screenNext.textContent = "";
@@ -159,61 +153,77 @@ function handleInput(value) {
             calculator.num2 = "";
             calculator.operator = value;
 
-        } else if (calculator.num1 && calculator.operator) {
+    } else if (calculator.num1 && calculator.operator) {
             screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
             screenCurrent.textContent += value;
             calculator.operator = value;
 
-        } else if (calculator.num1) {
-
-        calculator.operator = value;
-        screenCurrent.textContent += value;
+    } else if (calculator.num1) {
+            calculator.operator = value;
+            screenCurrent.textContent += value;}
 }
-        
-    }
 
-    else if (value === "=" && calculator.num1 &&  calculator.operator && calculator.num2) {
-
-        calculator.result = calculate(
-            calculator.num1,
-            calculator.operator,
-            calculator.num2
+function handleEquals() {
+    calculator.result = calculate(
+        calculator.num1,
+        calculator.operator,
+        calculator.num2
         );
-        if (calculator.result == null) {
-            updateScreens("Cannot divide by zero", "")
-            calculator.num1 = "";
-            calculator.num2 = "";
-            calculator.operator = "";
-        } else {
-            updateScreens(calculator.result, "")
-            calculator.num1 = String(calculator.result);
-            calculator.num2 = "";
-            calculator.operator = "";
-        }
+    if (calculator.result == null) {
+        updateScreens("Cannot divide by zero", "")
+        calculator.num1 = "";
+        calculator.num2 = "";
+        calculator.operator = "";
+    } else {
+        updateScreens(calculator.result, "")
+        calculator.num1 = String(calculator.result);
+        calculator.num2 = "";
+        calculator.operator = "";
     }
+}
 
-    else if (value === "CLEAR") {
-        clearScreen();
-    }
-
-    else if (value === ".") {
-        if (!calculator.operator && !calculator.num1.includes(".")) {
+function handleDecimal(value) {
+    if (!calculator.operator && !calculator.num1.includes(".")) {
         calculator.num1 += value;
         screenCurrent.textContent += value;
 
-        }else if (!calculator.num2.includes(".")){
+    }else if (!calculator.num2.includes(".")){
         calculator.num2 += value;
         screenCurrent.textContent += value;
-        }
-
-    
     }
+}
+
+function handleInput(value) {
+    if (screenCurrent.textContent === "Cannot divide by zero") {
+        handleClear();
+    }
+
+    if (!isNaN(value)) { //Checks if the value is a number
+        handleNumber(value);
+    }
+
+    else if (operators.includes(value)) { //Checks if the value is an operator
+        handleOperator(value);
+    }
+
+    else if (value === "=" && calculator.num1 &&  calculator.operator && calculator.num2) {
+        handleEquals();
+    }
+
+    else if (value === "CLEAR") {
+        handleClear();
+    }
+
+    else if (value === ".") {
+        handleDecimal(value);
+    }
+    
     else if (value === "delete") {
-        deleteButton();
+        handleDelete();
     }
 
     else if (value ==="+/−") {
-        plusMinus();
+        handlePlusMinus();
     }
 }
 
