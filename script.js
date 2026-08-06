@@ -33,26 +33,26 @@ function divide(num1, num2) {
     return Number(num1) / Number(num2);
 }
 
-function calculate() {
+function calculate(num1, operator, num2) {
 
-        switch (calculator.operator) {
+        switch (operator) {
             case "+":
-                return add(calculator.num1, calculator.num2)
+                return add(num1, num2)
 
             case "−":
                 
-                return subtract(calculator.num1, calculator.num2)
+                return subtract(num1, num2)
 
             case "×":
                 
-                return multiply(calculator.num1, calculator.num2)
+                return multiply(num1, num2)
 
             case "÷":
                 
-                return divide(calculator.num1, calculator.num2)
-                
+                return divide(num1, num2)
         }
 }
+
 function updateScreens(current, next) {
     screenCurrent.textContent = current;
     screenNext.textContent = next;
@@ -71,10 +71,15 @@ function deleteButton() {
     if (calculator.operator && calculator.num2) {
         calculator.num2 =  calculator.num2.slice(0, -1);
         screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
+        
         if (!calculator.num2) {
-            screenNext.textContent = "";
+            screenNext.textContent = "";    
         } else {    
-            screenNext.textContent = calculate();
+            screenNext.textContent = calculate(
+                calculator.num1,
+                calculator.operator,
+                calculator.num2
+            );
         }
 
         } else if (calculator.operator) {
@@ -100,6 +105,7 @@ function plusMinus() {
        
 
     }else if (calculator.num2){
+
         if (calculator.num2.includes("-")) {
             calculator.num2 = calculator.num2.slice(1);
            
@@ -108,9 +114,12 @@ function plusMinus() {
             
         }
         screenCurrent.textContent = calculator.num1 + calculator.operator + calculator.num2;
-        screenNext.textContent = calculate()
-        
-        }
+        screenNext.textContent = calculate(
+            calculator.num1,
+            calculator.operator,
+            calculator.num2
+        );
+    }
 }
 
 function handleInput(value) {
@@ -127,13 +136,22 @@ function handleInput(value) {
         calculator.num2 += value;
         screenCurrent.textContent += value;
 
-        screenNext.textContent = calculate()
+        screenNext.textContent = calculate(
+            calculator.num1,
+            calculator.operator,
+            calculator.num2
+        );
     }
     }
 
     else if (operators.includes(value)) { //Checks if the value is an operator
         if (calculator.num1 && calculator.operator && calculator.num2) {
-            calculator.result = calculate();
+            calculator.result = calculate(
+            calculator.num1,
+            calculator.operator,
+            calculator.num2
+
+            );
             screenCurrent.textContent = calculator.result; 
             screenCurrent.textContent += value;
             screenNext.textContent = "";
@@ -144,7 +162,7 @@ function handleInput(value) {
         } else if (calculator.num1 && calculator.operator) {
             screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
             screenCurrent.textContent += value;
-            operator = value;
+            calculator.operator = value;
 
         } else if (calculator.num1) {
 
@@ -156,7 +174,11 @@ function handleInput(value) {
 
     else if (value === "=" && calculator.num1 &&  calculator.operator && calculator.num2) {
 
-        calculator.result = calculate();
+        calculator.result = calculate(
+            calculator.num1,
+            calculator.operator,
+            calculator.num2
+        );
         if (calculator.result == null) {
             updateScreens("Cannot divide by zero", "")
             calculator.num1 = "";
