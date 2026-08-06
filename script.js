@@ -50,14 +50,17 @@ function calculate() {
                 
         }
 }
+function updateScreens(current, next) {
+    screenCurrent.textContent = current;
+    screenNext.textContent = next;
+}
 
 function clearScreen () {
     num1 = "";
     num2 = "";
     operator = "";
     result = "";
-    screenCurrent.textContent = "";
-    screenNext.textContent = "";
+    updateScreens("","")
 }
 
 function deleteButton() {
@@ -70,19 +73,14 @@ function deleteButton() {
         } else {    
             screenNext.textContent = calculate();
         }
-        
 
         } else if (operator) {
         operator = "";
         screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
-       
             
         }else{
         num1 = num1.slice(0, -1);
         screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
-       
-
-
     }
 }
 
@@ -157,20 +155,16 @@ function handleInput(value) {
 
         result = calculate();
         if (result == null) {
-            screenCurrent.textContent = "Cannot divide by zero";
-            screenNext.textContent = "";
+            updateScreens("Cannot divide by zero", "")
             num1 = "";
             num2 = "";
             operator = "";
         } else {
-            screenCurrent.textContent = result;
-            screenNext.textContent = "";
+            updateScreens(result, "")
             num1 = String(result);
             num2 = "";
             operator = "";
         }
-        
-
     }
 
     else if (value === "CLEAR") {
