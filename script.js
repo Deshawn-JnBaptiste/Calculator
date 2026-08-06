@@ -187,7 +187,7 @@ function handleDecimal(value) {
         calculator.num1 += value;
         screenCurrent.textContent += value;
 
-    }else if (!calculator.num2.includes(".")){
+    }else if (calculator.operator && !calculator.num2.includes(".")){
         calculator.num2 += value;
         screenCurrent.textContent += value;
     }
