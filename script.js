@@ -2,6 +2,8 @@
 const calcButtons = document.querySelectorAll(".calcButton")
 const screenCurrent = document.querySelector(".screenCurrent")
 const screenNext = document.querySelector(".screenNext")
+const historyScreen = document.querySelector(".historyScreen")
+const clearHistoryButton = document.querySelector(".clearHistoryButton")
 
 //Variables
 let calculator = {
@@ -11,7 +13,33 @@ let calculator = {
     result: ""
 };
 
+let history = [];
+
 const operators = ["+", "−", "×", "÷"];
+
+function updateHistory() {
+    historyScreen.textContent = "";
+
+    history.forEach(item => {
+        const historyItem = document.createElement("div")
+
+        historyItem.textContent = `${item.expression} = ${item.result}`;
+        historyScreen.appendChild(historyItem);
+
+        historyItem.addEventListener("click", ()=> {
+            
+            handleClear();
+            updateScreenCurrent(item.result);
+            calculator.num1 = String(item.result);
+        })
+    });
+}
+
+function clearHistory() {
+    history = [];
+    updateHistory();
+}
+
 
 //Operations
 function add(num1, num2) {
@@ -190,6 +218,14 @@ function handleEquals() {
         calculator.operator,
         calculator.num2
         );
+
+    history.push({
+        expression: `${calculator.num1}${calculator.operator}${calculator.num2}`,
+        result: calculator.result
+    })
+    updateHistory()
+
+
     if (calculator.result == null) {
         updateScreens("Cannot divide by zero", "")
         calculator.num1 = "";
@@ -201,6 +237,7 @@ function handleEquals() {
         calculator.num2 = "";
         calculator.operator = "";
     }
+    console.table(history);
 }
 
 function handleDecimal(value) {
@@ -302,4 +339,8 @@ document.addEventListener("keydown", (event) => {
     console.table({
         calculator
     })
+})
+
+clearHistoryButton.addEventListener("click", () => {
+    clearHistory();
 })
