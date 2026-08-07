@@ -37,19 +37,19 @@ function calculate(num1, operator, num2) {
 
         switch (operator) {
             case "+":
-                return add(num1, num2)
+                return Number(add(num1, num2).toFixed(6))
 
             case "−":
                 
-                return subtract(num1, num2)
+                return Number(subtract(num1, num2).toFixed(6))
 
             case "×":
                 
-                return multiply(num1, num2)
+                return Number(multiply(num1, num2).toFixed(6))
 
             case "÷":
                 
-                return divide(num1, num2)
+                return Number(divide(num1, num2).toFixed(6))
                 
             default:
                 return null;
