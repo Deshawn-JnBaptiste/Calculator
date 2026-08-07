@@ -33,23 +33,31 @@ function divide(num1, num2) {
     return Number(num1) / Number(num2);
 }
 
+function roundResult(result) {
+    if (result === null) {
+        return null;
+    }  
+        return Number(result.toFixed(6));
+    
+}
+
 function calculate(num1, operator, num2) {
 
         switch (operator) {
             case "+":
-                return Number(add(num1, num2).toFixed(6))
+                return roundResult(add(num1, num2));
 
             case "−":
                 
-                return Number(subtract(num1, num2).toFixed(6))
+                return roundResult(subtract(num1, num2));
 
             case "×":
                 
-                return Number(multiply(num1, num2).toFixed(6))
+                return roundResult(multiply(num1, num2));
 
             case "÷":
                 
-                return Number(divide(num1, num2).toFixed(6))
+                return roundResult(divide(num1, num2));
                 
             default:
                 return null;
@@ -57,8 +65,20 @@ function calculate(num1, operator, num2) {
 }
 
 function updateScreens(current, next) {
-    screenCurrent.textContent = current;
+    updateScreenCurrent(current);
+    updateScreenNext(next);
+}
+
+function updateScreenCurrent(current) {
+     screenCurrent.textContent = current;
+}
+
+function updateScreenNext(next) {
     screenNext.textContent = next;
+}
+
+function appendScreenCurrent(current) {
+    screenCurrent.textContent += current;
 }
 
 function handleClear () {
@@ -73,25 +93,25 @@ function handleDelete() {
 
     if (calculator.operator && calculator.num2) {
         calculator.num2 =  calculator.num2.slice(0, -1);
-        screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
+        updateScreenCurrent(screenCurrent.textContent.slice(0, -1))
         
         if (!calculator.num2) {
-            screenNext.textContent = "";    
+            updateScreenNext("");    
         } else {    
-            screenNext.textContent = calculate(
+            updateScreenNext(calculate(
                 calculator.num1,
                 calculator.operator,
                 calculator.num2
-            );
+            ));
         }
 
         } else if (calculator.operator) {
         calculator.operator = "";
-        screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
+        updateScreenCurrent(screenCurrent.textContent.slice(0, -1));
             
         }else{
         calculator.num1 = calculator.num1.slice(0, -1);
-        screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
+        updateScreenCurrent(screenCurrent.textContent.slice(0, -1));
     }
 }
 
@@ -100,10 +120,10 @@ function handlePlusMinus() {
 
         if (calculator.num1.includes("-")) {
             calculator.num1 = calculator.num1.slice(1);
-            screenCurrent.textContent = calculator.num1;
+            updateScreenCurrent(calculator.num1);
         } else {
             calculator.num1 = "-" + calculator.num1;
-            screenCurrent.textContent = calculator.num1;
+            updateScreenCurrent(calculator.num1);
         }
        
 
@@ -125,17 +145,17 @@ function handlePlusMinus() {
 function handleNumber(value) {
     if (!calculator.operator) {
         calculator.num1 += value;
-        screenCurrent.textContent += value;
+        appendScreenCurrent(value);
 
     }else{
         calculator.num2 += value;
-        screenCurrent.textContent += value;
+        appendScreenCurrent(value);
 
-        screenNext.textContent = calculate(
+        updateScreenNext(calculate(
             calculator.num1,
             calculator.operator,
             calculator.num2
-        );
+        ));
     }
 }
 
@@ -146,21 +166,22 @@ function handleOperator(value) {
             calculator.operator,
             calculator.num2);
 
-            screenCurrent.textContent = calculator.result; 
-            screenCurrent.textContent += value;
-            screenNext.textContent = "";
+            updateScreenCurrent(calculator.result);
+            appendScreenCurrent(value);
+            updateScreenNext("");
             calculator.num1 = String(calculator.result);
             calculator.num2 = "";
             calculator.operator = value;
 
     } else if (calculator.num1 && calculator.operator) {
-            screenCurrent.textContent = screenCurrent.textContent.slice(0, -1)
-            screenCurrent.textContent += value;
+            updateScreenCurrent(screenCurrent.textContent.slice(0, -1));
+            appendScreenCurrent(value);
             calculator.operator = value;
 
     } else if (calculator.num1) {
             calculator.operator = value;
-            screenCurrent.textContent += value;}
+            appendScreenCurrent(value)
+        };
 }
 
 function handleEquals() {
@@ -186,20 +207,20 @@ function handleDecimal(value) {
     if (!calculator.operator && !calculator.num1.includes(".")) {
         if (!calculator.num1) {
         calculator.num1 += "0" + value;
-        screenCurrent.textContent += "0" + value;
+        appendScreenCurrent("0" + value);
         } else {
         calculator.num1 += value;
-        screenCurrent.textContent += value;
+        appendScreenCurrent(value);
         }
         
 
     }else if (calculator.operator && !calculator.num2.includes(".")){
         if (!calculator.num2) {
         calculator.num2 += "0" + value;
-        screenCurrent.textContent += "0" + value;
+        appendScreenCurrent("0" + value);
         } else {
         calculator.num2 += value;
-        screenCurrent.textContent += value;
+        appendScreenCurrent(value);
         }
     }
 }
