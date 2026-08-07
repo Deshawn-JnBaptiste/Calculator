@@ -249,3 +249,36 @@ calcButtons.forEach(button => {
     }) 
 })
 
+//Checks for keyboard presses
+document.addEventListener("keydown", (event) => {
+    let key = event.key;
+
+    if (key === "*") {
+        key = "×";
+    }
+
+    if (key === "/") {
+        key = "÷";
+    }
+
+    if (key === "-") {
+        key = "−"
+    }
+
+    if (key === "Enter") {
+        key = "="
+    }
+
+    if (key === "Escape") {
+        key = "CLEAR"
+    }
+
+    if (key === "Backspace") {
+        key = "delete"
+    }
+
+    handleInput(key)
+    console.table({
+        calculator
+    })
+})
