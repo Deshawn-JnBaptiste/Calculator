@@ -1,10 +1,14 @@
+* {
+    box-sizing: border-box;
+}
+
 body{
     margin: 0;
 }
 
 .calculator {
     display: flex; justify-content: center; align-items: center; flex-direction: column;
-    width: 130px;
+    width: 200px;
     margin: 0 auto;
     
 }
@@ -12,6 +16,7 @@ body{
 .screen {
     width: 100%;
     text-align: right;
+    min-height: 40px;
 }
 
 .toolbar{
@@ -35,4 +40,13 @@ hr{
 .calcRow{
     display: flex; justify-content: space-between;
     width: 100%;
+}
+
+.calcButton{
+    width: 40px;
+    height: 40px;
+    border: 0px;
+    border-radius: 50%;
+    background-color: #666262;;
+    color: #ffffff;
 }
