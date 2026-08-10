@@ -88,6 +88,7 @@ hr{
     flex-direction: column;
     width: 100%;
     padding: 10px 0;
+    cursor: pointer;
  }
 
  .historyTopLine{
@@ -97,4 +98,15 @@ hr{
 
  .historyResult{
     text-align: right;
+ }
+ 
+ .clearHistoryButton{
+    background-color: #202020;
+    color: #ffffff;
+    border: 0;
+    border-radius: 30px;
+    padding: 10px 0;
+    margin: 0 auto 8px;
+    width: 50%;
+    cursor: pointer;
  }
