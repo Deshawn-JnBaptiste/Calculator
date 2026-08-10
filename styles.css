@@ -64,4 +64,37 @@ hr{
 
 .historyContainer {
     display: none;
+    position: absolute;
+    top: 220px;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #afffc3;
+    
 }
+
+.historyContainer.open {
+    display: flex;
+    flex-direction: column;
+}
+
+.historyScreen{
+    flex: 1;
+    overflow-y: auto;
+}
+
+ .historyItem{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 10px 0;
+ }
+
+ .historyTopLine{
+    display: flex;
+    gap: 5px;
+ }
+
+ .historyResult{
+    text-align: right;
+ }

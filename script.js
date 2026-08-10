@@ -24,9 +24,24 @@ function updateHistory() {
     historyScreen.textContent = "";
 
     history.forEach(item => {
-        const historyItem = document.createElement("div")
+        const historyItem = document.createElement("div");
+        const expression = document.createElement("div");
+        const result = document.createElement("div");
+        const equalSign = document.createElement("div");
+        const topLine = document.createElement("div");
+        historyItem.classList.add("historyItem");
+        topLine.classList.add("historyTopLine");
+        result.classList.add("historyResult");
+        
+        expression.textContent = item.expression;
+        result.textContent = item.result;
+        equalSign.textContent = "="
+ 
+        historyItem.appendChild(topLine)
+        topLine.appendChild(expression)
+        topLine.appendChild(equalSign)
+        historyItem.appendChild(result)
 
-        historyItem.textContent = `${item.expression} = ${item.result}`;
         historyScreen.appendChild(historyItem);
 
         historyItem.addEventListener("click", ()=> {
@@ -349,9 +364,9 @@ historyButton.addEventListener("click", () => {
    historyOpen = !historyOpen;
    
    if (historyOpen) {
-        historyContainer.style.display = "block";
+        historyContainer.classList.add("open")
    } else {
-        historyContainer.style.display = "none";
+        historyContainer.classList.remove("open");
    }
 })
 
