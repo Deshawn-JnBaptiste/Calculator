@@ -279,7 +279,7 @@ function handleInput(value) {
         handleEquals();
     }
 
-    else if (value === "CLEAR") {
+    else if (value === "AC") {
         handleClear();
     }
 
@@ -287,7 +287,7 @@ function handleInput(value) {
         handleDecimal(value);
     }
     
-    else if (value === "delete") {
+    else if (value === "C") {
         handleDelete();
     }
 
@@ -299,6 +299,7 @@ function handleInput(value) {
 //Checks each button for input
 calcButtons.forEach(button => {
     button.addEventListener("click", () => {
+        console.log(button.textContent);
         handleInput(button.textContent);
 
         console.table({
@@ -328,11 +329,11 @@ document.addEventListener("keydown", (event) => {
     }
 
     if (key === "Escape") {
-        key = "CLEAR"
+        key = "AC"
     }
 
     if (key === "Backspace") {
-        key = "delete"
+        key = "C"
     }
 
     handleInput(key)

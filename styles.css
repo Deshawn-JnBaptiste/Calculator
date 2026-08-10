@@ -4,30 +4,36 @@
 
 body{
     margin: 0;
+    font-size: 40px;
 }
 
 .calculator {
     display: flex; justify-content: center; align-items: center; flex-direction: column;
-    width: 200px;
+    width: 350px;
     margin: 0 auto;
+    padding: 10px;
+    background-color: #202020;
+    border-radius: 10px;
+    margin-top: 5px;
     
 }
 
 .screen {
     width: 100%;
     text-align: right;
-    min-height: 40px;
+    min-height: 80px;
+    color: #ffffff;
 }
 
-.toolbar{
-    display: flex; justify-content: space-between;
-    width: 100%;
+button img {
+    width: 20px;
+    height: 20px;
 }
  
 hr{
     height: 1px;
     width: 100%;
-    background-color: black;
+    background-color: #666262;
     border: 0;
     
 }
@@ -43,10 +49,11 @@ hr{
 }
 
 .calcButton{
-    width: 40px;
-    height: 40px;
+    width: 70px;
+    height: 70px;
     border: 0px;
     border-radius: 50%;
     background-color: #666262;;
     color: #ffffff;
+    font-size: 20px;
 }
