@@ -3,7 +3,9 @@ const calcButtons = document.querySelectorAll(".calcButton")
 const screenCurrent = document.querySelector(".screenCurrent")
 const screenNext = document.querySelector(".screenNext")
 const historyScreen = document.querySelector(".historyScreen")
+const historyButton = document.querySelector("#historyButton")
 const clearHistoryButton = document.querySelector(".clearHistoryButton")
+const historyContainer = document.querySelector(".historyContainer")
 
 //Variables
 let calculator = {
@@ -14,6 +16,7 @@ let calculator = {
 };
 
 let history = [];
+let historyOpen = false;
 
 const operators = ["+", "−", "×", "÷"];
 
@@ -340,6 +343,16 @@ document.addEventListener("keydown", (event) => {
     console.table({
         calculator
     })
+})
+
+historyButton.addEventListener("click", () => {
+   historyOpen = !historyOpen;
+   
+   if (historyOpen) {
+        historyContainer.style.display = "block";
+   } else {
+        historyContainer.style.display = "none";
+   }
 })
 
 clearHistoryButton.addEventListener("click", () => {
