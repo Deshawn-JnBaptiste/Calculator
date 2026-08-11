@@ -6,6 +6,7 @@ body{
     margin: 0;
     font-size: 40px;
     font-family: monospace;
+    background-color: #90D5FF;
 }
 
 .calculator {
@@ -15,7 +16,7 @@ body{
     padding: 10px;
     background-color: #202124;
     border-radius: 10px;
-    margin-top: 5px;
+    margin-top: 15px;
     padding: 20px;
     position: relative;
     
@@ -175,4 +176,15 @@ hr{
 
 ::-webkit-scrollbar-thumb:hover {
   background: #4A4F52;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 50px;
+    font-size: 25px;
+    
 }
