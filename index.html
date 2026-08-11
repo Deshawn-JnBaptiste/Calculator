@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Calculator</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="calculator">
@@ -12,12 +12,18 @@
         <div class="screenCurrent"></div>
         <div class="screenNext"></div>
       </div>
-      <hr>
+      <hr />
       <div class="calcGrid">
         <div class="calcRow">
           <button class="calcButton acButton">AC</button>
           <button class="calcButton cButton">C</button>
-          <button class="calcButton" id="historyButton"><img id="historyButtonImage" src="images/clock.svg" alt="Calculator History"></button>
+          <button class="calcButton" id="historyButton">
+            <img
+              id="historyButtonImage"
+              src="images/clock.svg"
+              alt="Calculator History"
+            />
+          </button>
           <button class="calcButton operatorButton">÷</button>
         </div>
 
@@ -51,10 +57,8 @@
       <div class="historyContainer">
         <div class="historyScreen"></div>
         <button class="clearHistoryButton">Clear History</button>
+      </div>
     </div>
-    </div>
-    
-    
 
     <script src="script.js"></script>
   </body>
