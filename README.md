@@ -1,4 +1,4 @@
-#Calculator
+# Calculator
 
 Calculator program created using HTML, CSS and JS while following The Odin Project.
 
