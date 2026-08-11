@@ -28,9 +28,9 @@ body{
     color: #ffffff;
 }
 
-button img {
-    width: 25px;
-    height: 25px;
+#historyButtonImage{
+    width: 35px;
+    height: 35px;
 }
  
 hr{
@@ -103,7 +103,7 @@ hr{
     left: 0;
     bottom: 0;
     width: 100%;
-    background-color: #afffc3;
+    background-color: rgb(25, 118, 210);
     
 }
 

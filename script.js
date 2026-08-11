@@ -4,8 +4,10 @@ const screenCurrent = document.querySelector(".screenCurrent")
 const screenNext = document.querySelector(".screenNext")
 const historyScreen = document.querySelector(".historyScreen")
 const historyButton = document.querySelector("#historyButton")
+const historyButtonImage = document.querySelector("#historyButtonImage")
 const clearHistoryButton = document.querySelector(".clearHistoryButton")
 const historyContainer = document.querySelector(".historyContainer")
+
 
 //Variables
 let calculator = {
@@ -365,8 +367,10 @@ historyButton.addEventListener("click", () => {
    
    if (historyOpen) {
         historyContainer.classList.add("open")
+        historyButtonImage.src = "images/calculator.svg"
    } else {
         historyContainer.classList.remove("open");
+        historyButtonImage.src = "images/clock.svg"
    }
 })
 
