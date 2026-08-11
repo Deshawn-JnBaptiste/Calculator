@@ -13,7 +13,7 @@ body{
     width: 350px;
     margin: 0 auto;
     padding: 10px;
-    background-color: #202020;
+    background-color: #202124;
     border-radius: 10px;
     margin-top: 5px;
     padding: 20px;
@@ -29,8 +29,8 @@ body{
 }
 
 button img {
-    width: 20px;
-    height: 20px;
+    width: 25px;
+    height: 25px;
 }
  
 hr{
@@ -56,10 +56,43 @@ hr{
     height: 70px;
     border: 0px;
     border-radius: 50%;
-    background-color: #666262;;
+    background-color: #3C4043;
     color: #ffffff;
-    font-size: 20px;
+    font-size: 25px;
     cursor: pointer;
+}
+
+.calcButton:hover{
+    background-color: #4A4F52;
+}
+
+.screenNext{
+    font-size: 28px;
+    color: #B9BEC3;
+}
+
+.operatorButton{
+    color: #1976D2;
+    font-size: 40px;
+}
+
+.equalSignButton{
+    background-color: #1976D2;
+    font-size: 40px;
+}
+
+.equalSignButton:hover{
+    background-color: #2196F3;
+}
+
+.cButton{
+    color: #1976D2;
+    font-weight: 600;
+}
+
+.acButton{
+    color: #1976D2;
+    font-weight: 600;
 }
 
 .historyContainer {
