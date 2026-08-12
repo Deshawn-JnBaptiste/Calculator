@@ -1,5 +1,5 @@
 //Elements
-const calcButtons = document.querySelectorAll(".calcButton")
+const calcButtons = document.querySelectorAll(".calcButton:not(#historyButton)")
 const screenCurrent = document.querySelector(".screenCurrent")
 const screenNext = document.querySelector(".screenNext")
 const historyScreen = document.querySelector(".historyScreen")
